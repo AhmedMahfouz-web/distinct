@@ -434,7 +434,7 @@ main{position:relative;z-index:2;background:transparent}
 #find .network{background:#f3ebe3;border:1px solid rgba(37,29,28,.08)}
 #find li:nth-child(2) .network{background:#efe2e1}
 #find li:nth-child(3) .network{background:#f5ede6}
-</style><div id="loader" aria-label="DISTINCT intro"><canvas id="portal" aria-hidden="true"></canvas><button id="skip">Skip intro <svg data-hugeicon="ArrowUpRight01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg></button></div>
+</style><div id="loader" aria-label="DISTINCT intro"><canvas id="portal" aria-hidden="true"></canvas></div>
 <script>document.documentElement.classList.add('loading');window.loaderGuard=setTimeout(()=>{document.documentElement.classList.remove('loading');document.getElementById('loader').hidden=true;document.querySelector('main')?.removeAttribute('inert')},6200)</script>
 <main><div class=stage>
 <div id="landing"><div class="field" aria-hidden="true"><canvas id="dots"></canvas><i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i></div><div id="copy"><h1 aria-label="DISTINCT"><span>DISTINCT</span></h1><div class="by">Designed to stand apart.</div><h2>Creative Developer</h2><p>I design and build websites, storefronts and web apps. I work on everything from the way a page moves to the tools that run it.</p><div class="actions"><div class="mag"><button id="work" class="mini"><i><svg data-hugeicon="ArrowUpRight01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg>
@@ -945,12 +945,10 @@ const para=$('#copy p'),originalText=para.textContent
 let run=0,anim,waiting
 function endIntro(){
  run++;clearTimeout(window.loaderGuard);anim?.kill();waiting?.kill()
- const hadFocus=document.activeElement===$('#skip')
  layer.hidden=true;layer.style.background='';layer.style.pointerEvents=''
  document.documentElement.classList.remove('loading');$('main').inert=false
  para.textContent=originalText
  gsap.set(copyLines.join(','),{clearProps:'transform,clipPath,opacity,visibility'})
- if(hadFocus)$('#work').focus({preventScroll:true})
 }
 function textLines(){
  const words=originalText.split(' ')
@@ -978,7 +976,6 @@ async function playIntro(){
  $('main').inert=true;document.documentElement.classList.add('loading')
  window.scrollTo(0,0);reset();gsap.killTweensOf(letters)
  gsap.set(letters,{y:0,color:'#251d1c',fontWeight:800})
- gsap.set('#skip',{autoAlpha:1})
  const typeReady=document.fonts.load('800 90px DistinctCut','DISTINCT').catch(()=>{})
  const ready=Promise.allSettled([typeReady,document.fonts.load('400 15px DMMono'),document.fonts.load('400 26px ArchivoBlack'),document.fonts.load('450 16px B')])
  if(motion.matches){endIntro();return}
@@ -1091,7 +1088,6 @@ async function playIntro(){
  anim=gsap.timeline({onComplete:endIntro})
  .to(s,{carve:1,duration:.12,onUpdate:paint})
  .to(s,{exit:1,duration:.27,ease:'power2.in',onUpdate:paint})
- .to('#skip',{autoAlpha:0,duration:.16},'<')
  .to(s,{travel:1,duration:1.10,ease:'none',onUpdate:paint})
  .call(()=>{portal.width=portal.width;layer.style.background='transparent';layer.style.pointerEvents='none'})
  .to('.corner',{opacity:.45,duration:.38})
@@ -1101,7 +1097,6 @@ async function playIntro(){
  .to('.actions .mag',{y:0,opacity:1,stagger:.08,duration:.34,ease:'power2.out'},'<.2')
 
 }
-$('#skip').onclick=endIntro
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!layer.hidden)endIntro()})
 playIntro()
 </script></html>
