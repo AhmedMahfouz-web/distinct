@@ -126,7 +126,7 @@ footer button,#replay,#up{font:500 14px B}
 #copy h1 span{display:block;white-space:nowrap}
 #copy h1 i{line-height:1;display:inline-block;text-align:left;margin-right:0;font-optical-sizing:none;user-select:text}
 #copy .by{font:400 clamp(12px,.83vw,15px)/1.4 DMMono,monospace;margin:10px 0 3.8svh;color:var(--wine)}
-#copy h2{font:400 clamp(20px,1.94vw,38px)/1.08 ArchivoBlack,Arial;letter-spacing:-.047em;text-transform:uppercase;margin:0 0 2.1svh}
+#copy h2{font:800 clamp(22px,2.2vw,42px)/1.05 B,sans-serif;letter-spacing:-.05em;text-transform:none;margin:0 0 2.1svh}
 #copy p{font:400 clamp(13px,.87vw,16px)/1.62 DMMono,monospace;letter-spacing:-.015em;max-width:48ch;text-wrap:pretty;color:#3b3432}
 .actions{gap:14px;margin-top:3.7svh}
 #copy .key{position:relative;display:flex;align-items:center;gap:11px;justify-content:flex-start;background:none;color:var(--wine);font:400 13px DMMono,monospace;letter-spacing:.02em;text-transform:uppercase;border:1px solid var(--wine);border-radius:999px;padding:6px 19px 6px 6px;isolation:isolate;overflow:hidden}
@@ -966,7 +966,7 @@ async function playIntro(){
  window.scrollTo(0,0);reset();gsap.killTweensOf(letters)
  gsap.set(letters,{y:0,color:'#251d1c',fontWeight:800})
  const typeReady=document.fonts.load('800 90px DistinctCut','DISTINCT').catch(()=>{})
- const ready=Promise.allSettled([typeReady,document.fonts.load('400 15px DMMono'),document.fonts.load('400 26px ArchivoBlack'),document.fonts.load('450 16px B')])
+ const ready=Promise.allSettled([typeReady,document.fonts.load('400 15px DMMono'),document.fonts.load('400 26px ArchivoBlack'),document.fonts.load('800 26px B'),document.fonts.load('450 16px B')])
  if(motion.matches){endIntro();return}
  await typeReady
  if(id!==run)return
