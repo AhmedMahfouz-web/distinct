@@ -241,7 +241,9 @@ footer button,#replay,#up{font:500 14px B}
 .projLabel:lang(ar){font:700 clamp(16px,1.2vw,21px)/1.35 "Segoe UI",Tahoma,sans-serif;letter-spacing:normal}
 .sample p{font:450 clamp(14px,1.05vw,20px)/1.4 B;margin:0;max-width:52ch;color:#f4dfdf}
 @media(max-width:900px),(max-height:550px),(pointer:coarse),(prefers-reduced-motion:reduce){
- .workPin{height:auto;position:relative;gap:0;padding:7svh 5vw}
+ #works{background:var(--paper)}
+ .workPin{height:auto;position:relative;gap:0;padding:7svh 5vw clamp(44px,9vw,56px);background:var(--wine);border-radius:inherit;border-bottom-left-radius:var(--round,36px);border-bottom-right-radius:var(--round,36px)}
+ .workCurve{display:none}
  .workIntro{margin:0 0 5svh}
  .workIntro h2{font-size:9.6vw}
  .workIntro p{margin-top:16px;font-size:13px}
@@ -364,7 +366,6 @@ dialog button svg{width:24px;height:24px}
 }}
 .workCurve{position:relative;z-index:3;background:var(--paper);height:clamp(64px,max(6vw,11svh),140px)}
 .workCurve:before{content:"";display:block;height:100%;background:var(--wine);border-radius:0 0 var(--round) var(--round)}
-@media(max-width:900px){.workCurve{height:clamp(40px,7svh,76px)}}
 .whyLine span{display:block;white-space:nowrap}#why{overflow:clip}@media print{#whyTitle,.whyLine span,.whyText p{opacity:1!important;transform:none!important}}
 #find:last-child{padding-bottom:clamp(56px,12svh,140px)}
 .findInner{border-radius:var(--entry,6vw) var(--entry,6vw) var(--exit,0px) var(--exit,0px)}
@@ -573,6 +574,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const section=document.querySelector('#find'),head=section.querySelector('.findHeading'),list=section.querySelector('ul'),cards=[...list.children]
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
  const why=document.querySelector('#why')
+ const workPin=document.querySelector('.workPin'),workCurve=document.querySelector('.workCurve')
  const stage=why.querySelector('.whyStage'),tagline=why.querySelector('.whyLine')
  const words=[...tagline.querySelectorAll('b')],rule=why.querySelector('.whyTop')
  const title=why.querySelector('h2'),mark=rule.querySelector('svg'),copy=[...why.querySelectorAll('.whyText p')]
@@ -640,8 +642,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  function render(){
   frame=0
   const vh=innerHeight,top=section.getBoundingClientRect().top
-  revealWhy(vh); const edge=document.querySelector('.workCurve')
-  const amount=reduce.matches?1:limit((vh-edge.getBoundingClientRect().top)/(vh*.34))
+  revealWhy(vh)
+  const edge=workCurve.offsetHeight?workCurve:workPin
+  const edgeTop=edge===workPin?workPin.getBoundingClientRect().bottom:workCurve.getBoundingClientRect().top
+  const amount=reduce.matches?1:limit((vh-edgeTop)/(vh*.34))
   const radius=Math.min(124,Math.max(36,innerWidth*.06))
   edge.style.setProperty('--round',radius*amount*amount*(3-2*amount)+'px')
   
