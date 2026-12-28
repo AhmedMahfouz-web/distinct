@@ -202,7 +202,8 @@ footer button,#replay,#up{font:500 14px B}
  #copy .mag:hover .mini::before,#copy .mag:hover .mini::after{--sweep:181deg;opacity:1;transition:--sweep .46s cubic-bezier(.22,.64,.26,1),opacity .08s}
 }
 @media(prefers-reduced-motion:reduce){#copy .mini .roll strong,#copy .mini svg,#copy .actions .mag .mini::before,#copy .actions .mag .mini::after{transition:none}}
-#works{display:block;padding:0;background:var(--wine);color:var(--paper);border-radius:clamp(36px,6vw,124px) clamp(36px,6vw,124px) 0 0}
+#works{display:block;padding:0;background:var(--paper);color:var(--paper);--entry:clamp(36px,6vw,124px)}
+#works:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wine);border-radius:var(--entry) var(--entry) 0 0}
 .workPin{position:sticky;top:0;height:100svh;display:flex;justify-content:center;flex-direction:column;overflow:hidden;gap:4.4svh}
 .workIntro{margin:0 4vw;position:relative}
 .workIntro h2{font:800 min(7.35vw,11.4svh)/1 B,sans-serif;letter-spacing:-.054em;margin:0}
@@ -253,8 +254,8 @@ footer button,#replay,#up{font:500 14px B}
 .projLabel:lang(ar){font:700 clamp(16px,1.2vw,21px)/1.35 "Segoe UI",Tahoma,sans-serif;letter-spacing:normal}
 .sample p{font:450 clamp(14px,1.05vw,20px)/1.4 B;margin:0;max-width:52ch;color:#f4dfdf}
 @media(max-width:900px),(max-height:550px),(pointer:coarse),(prefers-reduced-motion:reduce){
- #works{background:var(--paper)}
- .workPin{height:auto;position:relative;gap:0;padding:7svh 5vw clamp(44px,9vw,56px);background:var(--wine);border-radius:inherit;border-bottom-left-radius:var(--round,36px);border-bottom-right-radius:var(--round,36px)}
+ #works:before{display:none}
+ .workPin{height:auto;position:relative;gap:0;padding:7svh 5vw clamp(44px,9vw,56px);background:var(--wine);border-radius:var(--entry) var(--entry) var(--round,0px) var(--round,0px)}
  .workCurve{display:none}
  .workIntro{margin:0 0 5svh}
  .workIntro h2{font-size:9.6vw}
@@ -375,7 +376,7 @@ dialog button svg{width:24px;height:24px}
 .workCurve:before{content:"";display:block;height:100%;background:var(--wine);border-radius:0 0 var(--round) var(--round)}
 .whyLine span{display:block;white-space:nowrap}#why{overflow:clip}@media print{#whyTitle,.whyLine span,.whyText p{opacity:1!important;transform:none!important}}
 #find:last-child{padding-bottom:clamp(56px,12svh,140px)}
-.findInner{border-radius:var(--entry,6vw) var(--entry,6vw) var(--exit,0px) var(--exit,0px)}
+
 #find li:hover{z-index:1}
 #why{padding:0;overflow:visible}
 .whyStage{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip;padding:18svh 5vw 20svh}
@@ -654,7 +655,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelector('#backTop')?.addEventListener('click',()=>scrollTo({top:0,behavior:reduceMotion.matches?'auto':'smooth'}))
  document.querySelectorAll('#siteFooter a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   const t=document.querySelector(a.getAttribute('href'))
-  if(t){e.preventDefault();t.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth'})}
+  if(t){
+   e.preventDefault()
+   const behavior=reduceMotion.matches?'instant':'smooth'
+   if(t.id==='why'&&!reduceMotion.matches){
+    const stage=t.querySelector('.whyStage')
+    const rect=t.getBoundingClientRect()
+    const top=scrollY+rect.top+Math.max(0,rect.height-stage.offsetHeight)*.88
+    window.scrollTo({top,behavior})
+   }else t.scrollIntoView({behavior})
+  }
  }))
 })
 </script><script>;(()=>{
@@ -699,7 +709,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  new ResizeObserver(()=>requestAnimationFrame(()=>revealWhy(innerHeight))).observe(tagline)
 
 
- const panel=section.querySelector('.findInner')
+ const works=document.querySelector('#works')
  document.addEventListener('DOMContentLoaded',()=>{
   const mouse=matchMedia('(hover:hover) and (pointer:fine)')
   cards.forEach(card=>{
@@ -731,16 +741,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const vh=innerHeight,top=section.getBoundingClientRect().top
   revealWhy(vh)
   const edge=workCurve.offsetHeight?workCurve:workPin
-  const edgeTop=edge===workPin?workPin.getBoundingClientRect().bottom:workCurve.getBoundingClientRect().top
-  const amount=reduce.matches?1:limit((vh-edgeTop)/(vh*.34))
   const radius=Math.min(124,Math.max(36,innerWidth*.06))
-  edge.style.setProperty('--round',radius*amount*amount*(3-2*amount)+'px')
-  
-  const smooth=t=>t*t*(3-2*t)
-  const entry=reduce.matches?1:smooth(limit(top/(vh*.34)))
-  const exit=reduce.matches?1:smooth(limit((vh-panel.getBoundingClientRect().bottom)/Math.max(48,vh*.115)))
-  panel.style.setProperty('--entry',entry*radius+'px')
-  panel.style.setProperty('--exit',exit*radius+'px')
+  const entry=reduce.matches?1:ease(limit(works.getBoundingClientRect().top/vh))
+  const exit=reduce.matches?1:ease(limit((vh-edge.getBoundingClientRect().bottom)/vh))
+  works.style.setProperty('--entry',entry*radius+'px')
+  edge.style.setProperty('--round',exit*radius+'px')
   const heading=reduce.matches?1:limit((vh-top)/(.4*vh))
   head.style.transform='translateY('+((1-heading)*64)+'px)'
   head.style.opacity=heading
