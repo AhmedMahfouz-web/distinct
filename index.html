@@ -300,11 +300,6 @@ dialog button svg{width:24px;height:24px}
  .sample{width:min(51vw,88svh)}
  .sample p{font-size:clamp(14px,min(1.05vw,2svh),20px)}
 }
-#categoryMenu{margin-top:28px}
-#categoryMenu button{display:flex;width:100%;text-align:left;gap:1em;font:500 clamp(17px,2.1vw,30px) B;letter-spacing:-.025em;padding:18px 0;border-top:1px solid #67273444}
-#categoryMenu small{font:12px DMMono}
-#categoryMenu svg{margin-left:auto;flex:none;transition:transform .25s}
-#categoryMenu button:hover svg{transform:translate(3px,-3px)}
 #screenBox{background:#240c12;color:var(--paper);border:1px solid rgba(250,247,243,.18);border-radius:clamp(16px,2vw,28px);width:min(94vw,1120px);max-width:none;max-height:92svh;padding:clamp(16px,2vw,26px);overflow:hidden}
 #screenBox[open]{display:flex;flex-direction:column}
 #screenBox::backdrop{background:rgba(16,4,7,.84);backdrop-filter:blur(8px)}
@@ -470,26 +465,77 @@ main{position:relative;z-index:2;background:transparent}
 #find li:nth-child(3) .network{background:#f5ede6}
 </style>
 <style>
-#servicesDialog{--shade:0;position:fixed;inset:0;margin:auto;width:min(92vw,650px);max-width:none;max-height:90svh;padding:0;overflow:auto;background:#faf7f3;color:#672734;border:1px solid #67273435;border-radius:22px;box-shadow:0 24px 80px #251d1c38;font-family:B,Arial,sans-serif;transform-origin:50% 45%}
-#servicesDialog::backdrop{background:rgba(37,20,25,var(--shade))}
-#servicesDialog .servicesHead{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:clamp(22px,4vw,38px);background:#672734;color:#faf7f3}
-#servicesDialog .servicesHead:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.19;background-image:linear-gradient(#faf7f344 1px,transparent 1px),linear-gradient(90deg,#faf7f344 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(110deg,transparent 28%,black)}
-#servicesDialog .servicesEyebrow{display:block;font:400 11px/1.4 DMMono,monospace;text-transform:uppercase;letter-spacing:.09em;opacity:.8;margin-bottom:10px}
-#servicesDialog h2{font:800 clamp(34px,5vw,58px)/.95 B,Arial,sans-serif;letter-spacing:-.055em;margin:0;color:inherit}
-#servicesDialog .servicesClose{display:grid;place-items:center;flex:none;width:42px;height:42px;border:1px solid #faf7f377;border-radius:50%;color:inherit;transition:background .2s,color .2s}
-#servicesDialog .servicesClose:hover{background:#faf7f3;color:#672734}
-#servicesDialog .servicesClose svg{width:20px;height:20px}
-#servicesDialog #categoryMenu{margin:0;padding:10px clamp(18px,3.6vw,36px) 22px}
-#servicesDialog #categoryMenu button{position:relative;display:flex;align-items:center;width:100%;gap:16px;padding:clamp(13px,2.1vw,19px) 8px;border:0;border-bottom:1px solid #67273430;border-radius:0;text-align:left;color:#251d1c;font:600 clamp(17px,2.3vw,25px)/1.15 B,Arial,sans-serif;letter-spacing:-.035em;transition:background .2s,color .2s}
-#servicesDialog #categoryMenu button:last-child{border-bottom:0}
-#servicesDialog #categoryMenu button:hover,#servicesDialog #categoryMenu button:focus-visible{background:#6727340c;color:#672734}
-#servicesDialog #categoryMenu small{font:400 11px/1 DMMono,monospace;color:#672734;letter-spacing:0}
-#servicesDialog #categoryMenu svg{width:22px;height:22px;margin-left:auto;color:#672734;transition:transform .25s cubic-bezier(.22,1,.36,1)}
-#servicesDialog #categoryMenu button:hover svg{transform:translate(3px,-3px)}
-#servicesDialog button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-@media(max-width:480px){#servicesDialog{border-radius:16px}#servicesDialog .servicesHead{padding:22px}#servicesDialog #categoryMenu{padding:8px 18px 16px}}
-@media(prefers-reduced-motion:reduce){#servicesDialog button,#servicesDialog svg{transition:none!important}}
+/* Services: full-screen deck. Keep the motion on composited layers. */
+html:has(#servicesDialog[open]){overflow:hidden;background:var(--wine)}
+#servicesDialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;height:100%;max-width:none;max-height:none;background:transparent;color:var(--paper);overflow:hidden;overscroll-behavior:none}
+#servicesDialog::backdrop{background:transparent}
+.sc-scene,.sc-curtain,.sc-sheet{position:absolute;inset:0}
+.sc-curtain{background:#d9a5a2}
+.sc-sheet{background:var(--wine);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.sc-page{min-height:100%;padding:0 4.6vw;display:flex;flex-direction:column}
+.sc-top{display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,3.4svh,44px) 0;border-bottom:1px solid #faf7f352}
+#servicesDialog .servicesClose:focus-visible{outline:0}
+#servicesDialog .servicesClose:focus-visible svg{outline:2px solid var(--paper);outline-offset:4px}
+.sc-logo{font:800 clamp(25px,2.5vw,50px)/1 DistinctCut,B}
+#servicesDialog .servicesClose{display:flex;gap:14px;font:400 clamp(12px,1vw,18px) DMMono,monospace;text-transform:uppercase;letter-spacing:.04em}
+#servicesDialog .servicesClose svg{border:1px solid #faf7f396;border-radius:50%;width:clamp(44px,3.7vw,68px);height:auto;padding:11px;transition:transform .42s cubic-bezier(.2,.8,.2,1),color .2s,background .2s}
+.servicesClose:is(:hover,:focus-visible) svg{transform:rotate(90deg);background:var(--paper);color:var(--wine)}
+.sc-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(6svh,4vw);padding:2.8svh 0 1.5svh}
+#servicesDialog h2{font:400 min(13.2vw,20svh)/1 ArchivoBlack,B;letter-spacing:-.07em;margin:0;padding-right:.07em;text-transform:uppercase;overflow:hidden}
+#servicesDialog h2 span{display:block}
+#categoryMenu{width:min(95%,138svh);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:min(5vw,8svh)}
+#categoryMenu button{position:relative;display:block;width:100%;color:var(--wine);font:inherit;transform:translateY(var(--drop)) rotate(var(--angle));border-radius:1.3vw;outline-color:var(--paper);container-type:inline-size;touch-action:manipulation}
+#categoryMenu button:nth-child(1){--angle:-8deg;--drop:14%;--stock:#f8ecdc}
+#categoryMenu button:nth-child(2){--angle:-4deg;--drop:3.5%;--stock:#e6b4b1}
+#categoryMenu button:nth-child(3){--angle:0deg;--drop:0%;--stock:#faf7f3}
+#categoryMenu button:nth-child(4){--angle:4deg;--drop:3.5%;--stock:#e6b4b1}
+#categoryMenu button:nth-child(5){--angle:8deg;--drop:14%;--stock:#f8ecdc}
+.sc-face{display:flex;flex-direction:column;justify-content:space-between;align-items:center;aspect-ratio:1/1.36;padding:8cqw;background:var(--stock);border-radius:8cqw;box-shadow:0 0 0 1px #49142330,0 2cqw 5cqw #30061332;transition:transform .36s cubic-bezier(.2,.85,.24,1)}
+.sc-index small{font-size:inherit}
+.sc-index{width:100%;display:flex;justify-content:space-between;align-items:center;font:400 clamp(11px,5.8cqw,22px)/1 DMMono,monospace}
+#categoryMenu .sc-index svg{width:12cqw;height:12cqw;stroke-width:1.8}
+#categoryMenu .sc-art{width:66cqw;height:66cqw;fill:currentColor;transition:transform .5s cubic-bezier(.2,.86,.2,1.32)}
+.sc-name{font:760 12.4cqw/.95 B,Arial,sans-serif;letter-spacing:-.045em;display:grid;place-items:center;min-height:1.9em;text-wrap:balance}
+.sc-note{margin:0 auto;padding:1.5svh 0 3.5svh;text-align:center;font:400 clamp(12px,1vw,18px)/1.45 DMMono,monospace}
+#categoryMenu button:focus-visible{z-index:2}
+@media(hover:hover) and (pointer:fine){
+ #categoryMenu button:hover{z-index:2}
+ #categoryMenu button:is(:hover,:focus-visible) .sc-face{transform:translateY(-8%) rotate(calc(-1 * var(--angle))) scale(1.055)}
+ #categoryMenu button:is(:hover,:focus-visible) .sc-art{transform:rotate(-8deg) scale(1.12)}
+}
+@media(max-width:800px) and (orientation:portrait),(max-width:670px){
+ .sc-page{padding:0 6vw}
+ .sc-content{gap:4svh;padding:3svh 0 1svh}
+ #servicesDialog h2{font-size:min(15.8vw,11svh)}
+ #categoryMenu{grid-template-columns:100%;width:min(100%,540px);gap:clamp(6px,1svh,15px);padding:0}
+ #categoryMenu button:nth-child(n){--angle:0deg;--drop:0%;border-radius:16px}
+ #categoryMenu button:nth-child(odd){--angle:-1.5deg}
+ #categoryMenu button:nth-child(even){--angle:1.5deg}
+ .sc-face{display:grid;grid-template-columns:21% 1fr 9%;column-gap:5%;padding:0 5%;aspect-ratio:auto;height:clamp(70px,11.6svh,135px);border-radius:4cqw;box-shadow:0 4px 10px #30061324}
+ .sc-index{display:contents}
+ .sc-index small{display:none}
+ #categoryMenu .sc-index svg{grid-area:1/3;width:7cqw;height:7cqw}
+ #categoryMenu .sc-art{grid-area:1/1;width:100%;height:min(16cqw,9svh)}
+ .sc-name{grid-area:1/2;text-align:left;justify-items:start;font-size:min(6.7cqw,3.4svh);min-height:0}
+ .sc-note{padding:3svh 0}
+}
+@media(max-width:670px) and (max-height:675px){
+ .sc-top{padding:8px 0}
+ .sc-content{padding:1svh 0;gap:2svh}
+ .sc-note{padding:1svh 0 2svh}
+}
+@media(min-width:671px) and (max-height:510px){
+ .sc-top{padding:6px 0}
+ .sc-content{gap:3svh;padding:2svh 0 0}
+ #servicesDialog h2{font-size:14svh}
+ #categoryMenu{width:min(95%,153svh)}
+ .sc-note{padding:1svh 0 3svh}
+}
+@media(prefers-reduced-motion:reduce){
+ #servicesDialog *{transition:none!important}
+}
 </style>
+
 
 <style>
 /* The hero scrolls away with its own section. */
@@ -500,7 +546,7 @@ main{position:relative;z-index:2;background:transparent}
 <script>document.documentElement.classList.add('loading');window.loaderGuard=setTimeout(()=>{document.documentElement.classList.remove('loading');document.getElementById('loader').hidden=true;document.querySelector('main')?.removeAttribute('inert')},6200)</script>
 <main><div class=stage>
 <div id="landing"><div class="field" aria-hidden="true"><canvas id="dots"></canvas><i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i></div><div id="copy"><h1 aria-label="DISTINCT"><span>DISTINCT</span></h1><div class="by">Designed to stand apart.</div><h2>Creative Developer</h2><p>I design and build websites, storefronts and web apps. I work on everything from the way a page moves to the tools that run it.</p><div class="actions"><div class="mag"><button id="work" class="mini"><i><svg data-hugeicon="ArrowUpRight01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg>
-</i><span class="roll"><strong>Projects</strong><strong aria-hidden="true">Explore</strong></span></button></div><div class="mag"><button id="services" class="mini"><i><svg data-hugeicon="ArrowUpRight01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg>
+</i><span class="roll"><strong>Projects</strong><strong aria-hidden="true">Explore</strong></span></button></div><div class="mag"><button aria-haspopup="dialog" aria-controls="servicesDialog" id="services" class="mini"><i><svg data-hugeicon="ArrowUpRight01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.65032C9 6.65032 15.9383 6.10759 16.9154 7.08463C17.8924 8.06167 17.3496 15 17.3496 15M16.5 7.5L6.5 17.5"/></svg>
 </i><span class="roll"><strong>Services</strong><strong aria-hidden="true">Discover</strong></span></button></div></div></div></div></div><section id="works" aria-label="Made by Distinct"><div class="workPin"><div class="workIntro"><h2>Made by Distinct</h2><p>Explore five projects, from a candle shop to a mobile game. Select a screen for a closer look.</p><div class="workNav"><button aria-label="Previous category"><svg data-hugeicon="ArrowLeft02" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.002H19"/><path d="M10.9999 18.002C10.9999 18.002 4.99998 13.583 4.99997 12.0019C4.99996 10.4208 11 6.00195 11 6.00195"/></svg></button><button aria-label="Next category"><svg data-hugeicon="ArrowRight02" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 12L4.99997 12"/><path d="M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6"/></svg></button></div></div><div id="showcase"></div></div></section><div class="workCurve" aria-hidden="true"></div><section id="why" aria-labelledby="whyTitle">
 <div class="whyStage"><div class="whyTop"><h2 id="whyTitle">Why DISTINCT?</h2><svg viewBox="0 0 417 234" aria-hidden="true"><path fill="currentColor" d="M0 0H81Q132 0 171 42H189V64H213V87H236V128H213V155H189V180H171Q135 234 81 234H0Z M198 0H300A117 117 0 0 1 300 234H198V201H222V178H245V155H269V128H295V87H269V64H245V42H222V19H198Z"/></svg></div>
 <div class="whyBody"><div class="whyLine"><span><b>Designed</b> <b>to</b></span> <span><b>stand</b> <b>apart.</b></span></div>
@@ -593,7 +639,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const mainEl=document.querySelector('main'),stageEl=document.querySelector('.stage'),fEl=document.querySelector('#siteFooter'),fIn=fEl?.querySelector('.fInner'),fMk=fEl?.querySelector('.fMark')
   function queue(){if(!id)id=requestAnimationFrame(update)}
   function move(e){
-    if(e.pointerType!=='mouse')return
+    if(serviceOverlay.open||e.pointerType!=='mouse')return
     const br=bg.getBoundingClientRect(),b=box.getBoundingClientRect()
     mx=e.clientX-br.left;my=e.clientY-br.top;targetAmp=1;startBg()
     const dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2
@@ -721,7 +767,26 @@ document.addEventListener('DOMContentLoaded',()=>{
  render()
 })()
 </script><div id="dot" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
-<dialog id="servicesDialog" aria-labelledby="servicesDialogTitle"><div class="servicesHead"><div class="servicesHeadCopy"><span class="servicesEyebrow">DISTINCT / Capabilities</span><h2 id="servicesDialogTitle">Services</h2></div><button type="button" class="servicesClose" aria-label="Close services"><svg data-hugeicon="Cancel01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.9991 19L5 5.00098"/><path d="M19 5L5.00092 18.999"/></svg></button></div><nav id="categoryMenu" aria-label="Work categories"></nav></dialog>
+<dialog id="servicesDialog" aria-labelledby="servicesDialogTitle">
+ <div class="sc-scene">
+  <div class="sc-curtain"></div>
+  <div class="sc-sheet">
+   <div class="sc-page">
+    <div class="sc-top">
+     <span class="sc-logo" aria-hidden="true">DISTINCT</span>
+     <button type="button" class="servicesClose" autofocus aria-label="Close services">Close
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg>
+     </button>
+    </div>
+    <div class="sc-content">
+     <h2 id="servicesDialogTitle"><span>Services</span></h2>
+     <nav id="categoryMenu" aria-label="Work categories"></nav>
+    </div>
+    <p class="sc-note">Pick a service to see a project</p>
+   </div>
+  </div>
+ </div>
+</dialog>
 <dialog id="screenBox" aria-labelledby="sbProject"><div class="sbHead"><div class="sbTitle"><span class="sbCat"></span><h2 id="sbProject"></h2></div><div class="sbControls"><div class="sbTabs" role="group" aria-label="Screen size"></div><button type="button" class="sbClose" aria-label="Close preview"><svg data-hugeicon="Cancel01" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.9991 19L5 5.00098"/><path d="M19 5L5.00092 18.999"/></svg></button></div></div><div class="sbStage"><img alt=""></div></dialog>
 <script>
 /*!
@@ -786,7 +851,12 @@ function paintDots(){
  }
  brush.fill()
 }
-function wake(){tick=80;gsap.ticker.add(animateDots)}
+const serviceOverlay=$('#servicesDialog')
+function wake(){
+ if(serviceOverlay.open)return
+ if(!tick)gsap.ticker.add(animateDots)
+ tick=80
+}
 function animateDots(){paintDots();if(--tick<=0)gsap.ticker.remove(animateDots)}
 new ResizeObserver(refreshField).observe(field)
 const letters=[]
@@ -797,7 +867,9 @@ document.querySelectorAll('#copy h1 span').forEach(line=>{
 function follow(e){
  if(motion.matches||progress>.5)return
  let box=canvas.getBoundingClientRect()
- mouse.x=e.clientX-box.left;mouse.y=e.clientY-box.top;wake()
+ mouse.x=e.clientX-box.left;mouse.y=e.clientY-box.top
+ const radius=Math.min(width,height)*.27
+ if(mouse.x>-radius&&mouse.x<width+radius&&mouse.y>-radius&&mouse.y<height+radius)wake()
  const rects=letters.map(i=>i.getBoundingClientRect())
  letters.forEach((i,j)=>{
  let r=rects[j],dx=(r.left+r.width/2-e.clientX),dy=(r.top+r.height/2-e.clientY)
@@ -805,7 +877,7 @@ function follow(e){
  gsap.to(i,{fontWeight:Math.round(800-485*f),y:-r.height*.09*f,color:f>.22?'#672734':'#251d1c',duration:.32,overwrite:true})
  })
 }
-function reset(){mouse.x=mouse.y=-999;wake();gsap.to(letters,{y:0,fontWeight:800,color:'#251d1c',duration:.45,overwrite:true})}
+function reset(){mouse.x=mouse.y=-999;if(tick)wake();gsap.to(letters,{y:0,fontWeight:800,color:'#251d1c',duration:.45,overwrite:true})}
 $('#landing').addEventListener('pointermove',follow);$('#landing').addEventListener('pointerleave',reset);$('#landing').addEventListener('pointerdown',follow);$('#landing').addEventListener('pointerup',e=>{if(e.pointerType==='touch')reset()})
 document.querySelectorAll('.mag').forEach(m=>{
  let b=m.firstElementChild
@@ -919,13 +991,75 @@ nav.forEach((n,i)=>n.onclick=()=>{
  const next=i?stops.findIndex(v=>v>x+2):stops.findLastIndex(v=>v<x-2)
  if(next>=0)go(next)
 })
-const menu=$('#categoryMenu')
-data.forEach(({name},i)=>{
+const menu=$('#categoryMenu'),servicesDialog=serviceOverlay,trigger=$('#services')
+const sheet=servicesDialog.querySelector('.sc-sheet'),scene=servicesDialog.querySelector('.sc-scene')
+const closeButton=servicesDialog.querySelector('.servicesClose')
+const art={
+ trove:'<path d="M37 48V33a27 27 0 0154 0v15H80V33a16 16 0 00-32 0v15Z"/><path d="M19 38H109L117 106Q118 119 105 119H23Q10 119 11 106Z"/><path fill="var(--stock)" d="M64 49Q66 74 94 78Q67 81 64 109Q61 81 34 78Q61 74 64 49"/>',
+ brand:'<path d="M7 42L49 17V119H7ZM55 10H92V119H55ZM98 47L122 60V119H98Z"/><path stroke="var(--stock)" stroke-width="6" d="M21 49V106M35 41V106M67 23V106M80 23V106M110 65V106"/>',
+ maresto:'<path d="M4 38L64 6L124 38L64 70ZM4 64L23 54L64 76L105 54L124 64L64 96ZM4 90L23 80L64 102L105 80L124 90L64 122Z"/><path fill="var(--stock)" d="M44 38L64 27L84 38L64 49Z"/>',
+ tavra:Array.from({length:12},(_,i)=>'<ellipse cx="64" cy="35" rx="13" ry="32" transform="rotate('+i*30+' 64 64)"/>').join('')+'<circle cx="64" cy="64" r="21" fill="var(--stock)"/><circle cx="64" cy="64" r="10"/>',
+ qahwa:'<g transform="rotate(13 64 64)"><rect x="28" y="6" width="72" height="116" rx="16"/><rect x="36" y="14" width="56" height="91" rx="9" fill="var(--stock)"/><path d="M50 12H78V16Q78 21 73 21H55Q50 21 50 16ZM43 68L74 32L67 55H85L54 91L61 68Z"/><rect x="54" y="111" width="20" height="4" rx="2" fill="var(--stock)"/></g>'
+}
+data.forEach(({id,name},i)=>{
  const item=document.createElement('button')
- item.innerHTML='<small>0'+(i+1)+'</small>'+name+$('#work svg').outerHTML
- item.onclick=()=>window.closeServicesMenu(()=>go(i))
+ item.type='button'
+ item.innerHTML='<span class="sc-face"><span class="sc-index" aria-hidden="true"><small>(0'+(i+1)+')</small>'+$('#work svg').outerHTML+'</span><svg class="sc-art" aria-hidden="true" viewBox="0 0 128 128">'+art[id]+'</svg><span class="sc-name">'+name+'</span></span>'
+ item.onclick=()=>closeServices(i)
  menu.append(item)
 })
+const cards=[...menu.children]
+let closing=false
+const easeOut='cubic-bezier(.18,.86,.22,1)'
+const easeIn='cubic-bezier(.65,0,.85,.35)'
+function slide(el,from,to,duration,delay=0,easing=easeOut,fill='backwards'){
+ return el.animate([{transform:from},{transform:to}],{duration,delay,easing,fill})
+}
+function openServices(){
+ if(servicesDialog.open)return
+ document.documentElement.classList.remove('tracking')
+ if(tick){
+  gsap.ticker.remove(animateDots)
+  tick=0
+  mouse.x=mouse.y=-999
+  serviceOverlay.addEventListener('close',()=>{if(!serviceOverlay.open)wake()},{once:true})
+ }
+ servicesDialog.showModal()
+ sheet.scrollTop=0
+ if(motion.matches)return
+ slide(scene.querySelector('.sc-curtain'),'translateY(101%)','none',390)
+ slide(sheet,'translateY(101%)','none',460,70)
+ slide(sheet.querySelector('h2 span'),'translateY(110%)','none',480,200)
+ slide(closeButton.querySelector('svg'),'rotate(-135deg) scale(.2)','none',440,205)
+ const stacked=matchMedia('(max-width:800px) and (orientation:portrait),(max-width:670px)').matches
+ cards.forEach((card,i)=>{
+  const dx=stacked?(i%2?-105:105):(2-i)*100
+  const start='translate('+dx+'%,'+(stacked?'24vh':'65vh')+') rotate('+((i-2)*-9-12)+'deg) scale(.74)'
+  card.animate([{transform:start},{}],{duration:540,delay:175+i*58,easing:'cubic-bezier(.2,.92,.25,1.07)',fill:'backwards'})
+ })
+}
+function closeServices(index){
+ if(closing||!servicesDialog.open)return
+ closing=true
+ const finish=()=>{
+  servicesDialog.getAnimations({subtree:true}).forEach(a=>a.cancel())
+  servicesDialog.close()
+  closing=false
+  if(Number.isInteger(index))go(index)
+ }
+ if(motion.matches){finish();return}
+ const chosen=cards[index]
+ cards.forEach((card,i)=>{
+  const face=card.firstElementChild
+  const selected=card===chosen
+  face.animate([{},{transform:selected?'translateY(-25%) scale(1.12)':'translateY(58%) rotate(8deg) scale(.84)',opacity:selected?1:0}],{duration:245,delay:(4-i)*26,easing:easeIn,fill:'forwards'})
+ })
+ slide(scene,'none','translateY(-101%)',350,85,'cubic-bezier(.69,0,.32,1)','both').onfinish=finish
+}
+trigger.onclick=openServices
+closeButton.onclick=()=>closeServices()
+servicesDialog.oncancel=e=>{e.preventDefault();closeServices()}
+servicesDialog.onclick=e=>{if(!e.target.closest('button'))closeServices()}
 window.addEventListener('scroll',schedule,{passive:true})
 window.addEventListener('resize',measure)
 compact.addEventListener('change',measure)
@@ -945,7 +1079,7 @@ if(matchMedia('(pointer:fine)').matches&&!motion.matches){
  if(hit!==hot){hot=hit;root.classList.toggle("hot",hot);gsap.to(dot,{scale:hot?0:1,duration:.2,overwrite:"auto"});gsap.to(ring,{scale:hot?2:1,duration:.28,overwrite:'auto'})}
  }
  window.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse')return
+ if(serviceOverlay.open||e.pointerType!=='mouse')return
  px=e.clientX;py=e.clientY
  if(!root.classList.contains('tracking')){
  floatX(px,px);floatY(py,py);root.classList.add('tracking')
@@ -954,48 +1088,9 @@ if(matchMedia('(pointer:fine)').matches&&!motion.matches){
  })
  window.addEventListener('scroll',cursorState,{passive:true})
  root.addEventListener('pointerleave',hidePointer);window.addEventListener('blur',hidePointer)
- window.addEventListener('pointerdown',()=>gsap.to(ring,{scale:.75,duration:.15,overwrite:'auto'}))
- window.addEventListener('pointerup',()=>gsap.to(ring,{scale:hot?2:1,duration:.3,overwrite:'auto'}))
+ window.addEventListener('pointerdown',()=>!serviceOverlay.open&&gsap.to(ring,{scale:.75,duration:.15,overwrite:'auto'}))
+ window.addEventListener('pointerup',()=>!serviceOverlay.open&&gsap.to(ring,{scale:hot?2:1,duration:.3,overwrite:'auto'}))
 }
-
-const servicesDialog=$('#servicesDialog')
-let servicesMotion=null,servicesClosing=false
-function openServicesMenu(){
- if(servicesDialog.open)return
- servicesClosing=false
- servicesDialog.showModal()
- if(motion.matches){servicesDialog.style.setProperty('--shade','.62');return}
- const rows=servicesDialog.querySelectorAll('#categoryMenu button')
- gsap.set(servicesDialog,{'--shade':0,opacity:0,y:20,scale:.96,clipPath:'inset(0 0 100% 0 round 22px)'})
- gsap.set(rows,{opacity:0,y:10})
- servicesMotion=gsap.timeline()
- .to(servicesDialog,{'--shade':.62,opacity:1,y:0,scale:1,clipPath:'inset(0 0 0% 0 round 22px)',duration:.42,ease:'power3.out'})
- .to(rows,{opacity:1,y:0,stagger:.045,duration:.28,ease:'power3.out'},.14)
-}
-window.closeServicesMenu=function(after){
- if(!servicesDialog.open||servicesClosing)return
- servicesClosing=true
- servicesMotion?.kill()
- const finish=()=>{
-  servicesDialog.close()
-  gsap.set(servicesDialog,{clearProps:'all'})
-  gsap.set(servicesDialog.querySelectorAll('#categoryMenu button'),{clearProps:'all'})
-  servicesClosing=false
-  if(after)after()
- }
- if(motion.matches){finish();return}
- servicesMotion=gsap.timeline({onComplete:finish})
- .to(servicesDialog.querySelectorAll('#categoryMenu button'),{opacity:0,y:5,duration:.12,stagger:.012,ease:'power2.in'})
- .to(servicesDialog,{'--shade':0,opacity:0,y:12,scale:.97,clipPath:'inset(0 0 100% 0 round 22px)',duration:.24,ease:'power2.in'},'<.04')
-}
-$('#services').onclick=openServicesMenu
-servicesDialog.querySelector('.servicesClose').onclick=()=>window.closeServicesMenu()
-servicesDialog.addEventListener('cancel',e=>{e.preventDefault();window.closeServicesMenu()})
-servicesDialog.addEventListener('click',e=>{
- if(e.target!==servicesDialog)return
- const r=servicesDialog.getBoundingClientRect()
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)window.closeServicesMenu()
-})
 
 const layer=$('#loader'),portal=$('#portal'),ctx=portal.getContext('2d')
 const copyLines=['#copy h1 span','.by','#copy h2','#copy p','.actions .mag','.corner']
