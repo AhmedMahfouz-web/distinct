@@ -470,6 +470,10 @@ main{position:relative;z-index:2;background:transparent}
 #find li:nth-child(3) .network{background:#f5ede6}
 </style>
 <style>
+/* The hero scrolls away with its own section. */
+.stage{position:relative;top:auto}
+</style>
+<style>
 #studio-services{background:#faf7f3;color:#251d1c;padding:clamp(48px,8vw,140px) 6vw}
 .studio-services-inner{max-width:1400px;margin:auto}
 #studio-services h2{color:#672734;font-size:clamp(32px,4.5vw,76px);line-height:1.05;letter-spacing:-.045em;margin:0 0 24px}
@@ -843,7 +847,7 @@ const groups=data.map((project,i)=>{
  figure.className='sample'+(duo?' duo':'')+(duoDt?' duo-dt':'')
  if(mbar)figure.style.setProperty('--mbar',mbar)
  const label='<span class="projLabel" lang="'+lang+'" dir="auto">'+title+'</span>'
- const frames=devices.map(d=>'<button type="button" class="dev dev-'+d+'" data-dev="'+d+'" aria-label="View '+title+' '+devLabel[d]+' screen"><span class="screen">'+(d==='mobile'?'<span class="mBar" aria-hidden="true"><i></i></span>':'')+'<img loading="lazy" decoding="async" alt="'+title+' — '+devLabel[d]+' view" src="screens/'+id+'-'+d+'.jpg"></span></button>').join('')
+ const frames=devices.map(d=>'<button type="button" class="dev dev-'+d+'" data-dev="'+d+'" aria-label="View '+title+' '+devLabel[d]+' screen"><span class="screen">'+(d==='mobile'?'<span class="mBar" aria-hidden="true"><i></i></span>':'')+'<img loading="lazy" decoding="async" alt="'+title+' — '+devLabel[d]+' view" src="screens/'+id+'-'+d+'.webp"></span></button>').join('')
  figure.innerHTML='<div class="preview"><div class="stageDevices">'+frames+'</div></div><figcaption><div class="capTop"><div class="capTitle"><small>0'+(i+1)+'</small><h3>'+name+'</h3></div>'+label+'</div><p>'+copy+'</p></figcaption>'
  host.append(figure)
  figure.querySelectorAll('.dev').forEach(b=>b.onclick=()=>openBox(project,b.dataset.dev))
@@ -856,7 +860,7 @@ function openBox(group,activeDev){
  boxCat.textContent=group.name
  boxTitle.textContent=title
  function showDev(d){
-  boxImg.src='screens/'+id+'-'+d+'.jpg'
+  boxImg.src='screens/'+id+'-'+d+'.webp'
   boxImg.alt=title+' — '+devLabel[d]+' screen'
   ;[...boxTabs.children].forEach(t=>t.setAttribute('aria-pressed',t.dataset.dev===d))
  }
